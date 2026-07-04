@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#a9773a" stroke-width="1.4">
+  <circle cx="100" cy="100" r="94"/>
+  <circle cx="100" cy="100" r="84" stroke-dasharray="2 4"/>
+  <circle cx="100" cy="100" r="46"/>
+  <g>
+    <g fill="#a9773a" stroke="none">
+      <g id="p"><path d="M100 58 C104 70 104 84 100 96 C96 84 96 70 100 58 Z"/></g>
+      <use href="#p" transform="rotate(45 100 100)"/>
+      <use href="#p" transform="rotate(90 100 100)"/>
+      <use href="#p" transform="rotate(135 100 100)"/>
+      <use href="#p" transform="rotate(180 100 100)"/>
+      <use href="#p" transform="rotate(225 100 100)"/>
+      <use href="#p" transform="rotate(270 100 100)"/>
+      <use href="#p" transform="rotate(315 100 100)"/>
+    </g>
+    <circle cx="100" cy="100" r="9" fill="#a9773a" stroke="none"/>
+  </g>
+  <g stroke-width="1.2">
+    <line x1="100" y1="6" x2="100" y2="14"/>
+    <line x1="100" y1="186" x2="100" y2="194"/>
+    <line x1="6" y1="100" x2="14" y2="100"/>
+    <line x1="186" y1="100" x2="194" y2="100"/>
+  </g>
+</svg>

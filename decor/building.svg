@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" fill="none" stroke="#a9773a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- ground line -->
+  <path d="M8 288 L412 288" stroke-width="1.2"/>
+  <path d="M40 294 L360 294" stroke-width="0.8" stroke-dasharray="3 5"/>
+
+  <!-- flag pole with bunting (left) -->
+  <path d="M52 288 L52 150"/>
+  <path d="M52 156 C90 168 140 168 180 156" stroke-width="1.2"/>
+  <g stroke-width="1.1">
+    <path d="M70 162 l6 10 -12 0 z"/>
+    <path d="M92 165 l6 10 -12 0 z"/>
+    <path d="M114 166 l6 10 -12 0 z"/>
+    <path d="M136 165 l6 10 -12 0 z"/>
+    <path d="M158 162 l6 10 -12 0 z"/>
+  </g>
+
+  <!-- left lower wing -->
+  <path d="M120 288 L120 214 L206 214 L206 288"/>
+  <path d="M138 288 L138 244 A25 25 0 0 1 188 244 L188 288" stroke-width="1.3"/>
+  <path d="M120 214 L163 190 L206 214" />
+
+  <!-- main structure -->
+  <path d="M206 288 L206 150 L340 150 L340 288"/>
+  <!-- big iwan portal -->
+  <path d="M228 288 L228 210 A45 60 0 0 1 318 210 L318 288" stroke-width="1.4"/>
+  <path d="M240 288 L240 214 A33 44 0 0 1 306 214 L306 288" stroke-width="1"/>
+  <!-- portal frame top -->
+  <path d="M206 150 L206 132 L340 132 L340 150"/>
+
+  <!-- drum + dome -->
+  <path d="M244 132 L244 108 L302 108 L302 132"/>
+  <g stroke-width="1">
+    <path d="M252 132 L252 112"/><path d="M262 132 L262 112"/>
+    <path d="M273 132 L273 112"/><path d="M284 132 L284 112"/>
+    <path d="M294 132 L294 112"/>
+  </g>
+  <path d="M244 108 C244 74 258 40 273 26 C288 40 302 74 302 108" stroke-width="1.5"/>
+  <path d="M273 26 C273 18 273 12 273 6"/>
+  <circle cx="273" cy="6" r="3" fill="#a9773a" stroke="none"/>
+
+  <!-- minaret (right) -->
+  <path d="M356 288 L360 120 L374 120 L378 288"/>
+  <path d="M354 120 L380 120"/>
+  <path d="M356 110 C356 96 378 96 378 110 Z" stroke-width="1.2"/>
+  <path d="M367 96 L367 84"/>
+  <g stroke-width="0.9">
+    <path d="M360 168 L374 168"/><path d="M360 208 L375 208"/><path d="M361 248 L376 248"/>
+  </g>
+
+  <!-- small tree (right) -->
+  <path d="M398 288 L398 244"/>
+  <path d="M398 258 C388 254 382 244 382 232 C394 236 400 248 398 258 Z" stroke-width="1.1"/>
+  <path d="M398 250 C408 246 414 236 414 224 C402 228 396 240 398 250 Z" stroke-width="1.1"/>
+</svg>

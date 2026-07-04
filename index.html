@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAMSA FAMILY BAKERS — Франшиза пекарен</title>
+  <meta name="description" content="Франшиза пекарен SAMSA FAMILY BAKERS — проверенная бизнес-модель, любимый продукт и поддержка на всех этапах." />
+  <link rel="icon" type="image/svg+xml" href="brand/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ===================== Header ===================== -->
+    <header class="site-header" :class="{ 'is-scrolled': isHeaderSolid }">
+      <div class="container site-header__inner">
+        <a href="#top" class="site-header__logo">
+          <img src="brand/logo-white.svg" alt="Samsa Family Bakers" />
+        </a>
+
+        <nav class="site-nav">
+          <a v-for="link in navLinks" :key="link.href" :href="link.href">{{ link.label }}</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch" :class="{ 'is-open': isLangOpen }">
+            <button class="lang-switch__btn" @click.stop="toggleLang">
+              {{ currentLang }}
+              <icon name="chevron"></icon>
+            </button>
+            <div class="lang-switch__menu" v-if="isLangOpen">
+              <button :class="{ 'is-active': currentLang === 'RU' }" @click="setLang('RU')">RU</button>
+              <button :class="{ 'is-active': currentLang === 'EN' }" @click="setLang('EN')">EN</button>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn btn--primary">Стать партнёром</a>
+
+          <button class="burger" :class="{ 'is-active': isMobileNavOpen }" @click="toggleMobileNav" aria-label="Меню">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <Transition name="mobile-nav">
+      <div class="mobile-nav" v-if="isMobileNavOpen">
+        <a v-for="link in navLinks" :key="link.href" :href="link.href" @click="closeMobileNav">{{ link.label }}</a>
+        <a href="#contact" class="btn btn--primary" @click="closeMobileNav">Стать партнёром</a>
+        <div class="mobile-nav__lang">
+          <button
+            v-for="l in ['RU', 'EN']"
+            :key="l"
+            :class="{ 'is-active': currentLang === l }"
+            @click="setLang(l)"
+          >
+            {{ l }}
+          </button>
+        </div>
+      </div>
+    </Transition>
+
+    <main id="top">
+      <!-- ===================== Hero ===================== -->
+      <section class="hero">
+        <div class="hero__bg">
+          <img src="assets/facade-sign.jpg" alt="Фасад пекарни SAMSA FAMILY BAKERS" />
+        </div>
+
+        <div class="container hero__inner">
+          <div class="hero__content" v-reveal>
+            <p class="eyebrow eyebrow--invert">Франшиза пекарен SAMSA FAMILY BAKERS</p>
+            <h1 class="hero__title">Традиции, которые приносят <em>прибыль</em></h1>
+            <p class="hero__subtitle">Проверенная бизнес-модель, любимый продукт и поддержка на всех этапах.</p>
+            <div class="hero__actions">
+              <a href="#contact" class="btn btn--primary">Стать партнёром</a>
+              <a href="#calculator" class="btn btn--ghost">
+                <icon name="play" class="btn__icon"></icon>
+                Рассчитать доходность
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__seal" aria-hidden="true">
+          <svg class="hero__seal-ring" viewBox="0 0 200 200">
+            <defs>
+              <path id="sealTextPath" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" />
+            </defs>
+            <circle cx="100" cy="100" r="92" class="hero__seal-line" />
+            <circle cx="100" cy="100" r="62" class="hero__seal-line" />
+            <text class="hero__seal-text">
+              <textPath href="#sealTextPath" startOffset="0">
+                УЗБЕКСКАЯ ПЕКАРНЯ · СОЧНАЯ НАЧИНКА · ФРАНШИЗА С 2009 ·
+              </textPath>
+            </text>
+          </svg>
+          <img class="hero__seal-mark" src="decor/samsa-mark.svg" alt="" />
+        </div>
+      </section>
+
+      <!-- ===================== Marquee ===================== -->
+      <div class="marquee">
+        <div class="marquee__track">
+          <div class="marquee__group" v-for="n in 2" :key="n" aria-hidden="true">
+            <span class="marquee__cell" v-for="(word, i) in marqueeWords" :key="i">
+              <span class="marquee__word">{{ word }}</span>
+              <span class="marquee__dot"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== Stats ===================== -->
+      <section class="stats section section--cream paper">
+        <img class="decor stats__decor-stamp" src="decor/stamp.svg" alt="" aria-hidden="true" />
+        <img class="decor stats__decor-branch" src="decor/branch.svg" alt="" aria-hidden="true" />
+        <div class="container">
+          <div class="stats__grid">
+            <div class="stat" v-for="(s, i) in stats" :key="i" v-reveal="{ delay: i * 80 }">
+              <icon :name="s.icon" class="stat__icon"></icon>
+              <div class="stat__number">{{ s.number }}</div>
+              <div class="stat__label">{{ s.label }}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Calculator ===================== -->
+      <section id="calculator" class="calculator section paper">
+        <img class="decor calculator__deco-stamp" src="decor/stamp.svg" alt="" aria-hidden="true" />
+        <img class="decor calculator__deco-wheat" src="decor/wheat.svg" alt="" aria-hidden="true" />
+        <img class="decor calculator__deco-branch" src="decor/branch.svg" alt="" aria-hidden="true" />
+        <div class="container">
+          <div class="calculator__grid">
+            <div v-reveal>
+              <p class="eyebrow">Рассчитайте доходность</p>
+              <h2 class="calculator__title">Ваш будущий прибыльный бизнес</h2>
+              <p class="calculator__desc">Укажите сумму инвестиций и мы покажем прогноз доходности вашей пекарни.</p>
+
+              <div class="field">
+                <label class="field__label" for="investment">Сумма инвестиций</label>
+                <div class="select">
+                  <select id="investment" v-model.number="selectedInvestment">
+                    <option v-for="opt in investmentOptions" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
+                  </select>
+                  <icon name="chevron"></icon>
+                </div>
+              </div>
+
+              <button class="btn btn--primary btn--block" @click="calculate">Рассчитать</button>
+            </div>
+
+            <div class="result-card" v-reveal="{ delay: 120 }">
+              <p class="result-card__label">Прогнозируемая чистая прибыль</p>
+              <p class="result-card__amount">{{ formatEuro(profit) }} <span>/ мес.</span></p>
+
+              <div class="result-card__row">
+                <span>Выручка в месяц</span>
+                <span>{{ formatEuro(activeResult.revenue) }}</span>
+              </div>
+              <div class="result-card__row">
+                <span>Расходы в месяц</span>
+                <span>{{ formatEuro(activeResult.expenses) }}</span>
+              </div>
+              <hr class="result-card__divider" />
+              <div class="result-card__row">
+                <span>Рентабельность</span>
+                <span>{{ margin }}%</span>
+              </div>
+              <div class="result-card__row">
+                <span>Окупаемость</span>
+                <span>{{ activeResult.payback }} месяцев</span>
+              </div>
+              <hr class="result-card__divider" />
+              <p class="result-card__note">Расчёт является примерным и не является офертой.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Benefits ===================== -->
+      <section id="partnership" class="section section--soft paper">
+        <img class="decor benefits__decor" src="decor/branch.svg" alt="" aria-hidden="true" />
+        <div class="container">
+          <div class="section-head section-head--center" v-reveal>
+            <p class="eyebrow">Что получает партнёр</p>
+            <h2 class="section-title">Мы берём на себя всё важное</h2>
+          </div>
+
+          <div class="benefits__grid">
+            <div class="benefit-card" v-for="(b, i) in benefits" :key="i" v-reveal="{ delay: i * 70 }">
+              <icon :name="b.icon" class="benefit-card__icon"></icon>
+              <h3 class="benefit-card__title">{{ b.title }}</h3>
+              <p class="benefit-card__desc">{{ b.desc }}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Advantages ===================== -->
+      <section id="advantages" class="advantages">
+        <div class="advantages__grid">
+          <div class="advantages__content" v-reveal>
+            <p class="eyebrow eyebrow--invert">Наши преимущества</p>
+            <h2 class="advantages__title">Почему <em>выбирают</em><br />SAMSA FAMILY BAKERS?</h2>
+
+            <div class="advantages__list">
+              <div class="advantage-item" v-for="(a, i) in advantageItems" :key="i">
+                <icon :name="a.icon" class="advantage-item__icon"></icon>
+                <p class="advantage-item__label">{{ a.label }}</p>
+              </div>
+            </div>
+
+            <a href="#faq" class="btn btn--outline">Смотреть больше</a>
+          </div>
+
+          <div class="advantages__media">
+            <img src="assets/Feature-bg.webp" alt="Выпечка самсы вручную" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Founder ===================== -->
+      <section id="about" class="founder section paper">
+        <img class="decor founder__decor-building" src="decor/building.svg" alt="" aria-hidden="true" />
+        <img class="decor founder__decor-branch" src="decor/branch.svg" alt="" aria-hidden="true" />
+        <div class="container">
+          <div class="founder__grid">
+            <div class="founder__media" v-reveal>
+              <img src="assets/founder-plov.webp" alt="Основатель SAMSA FAMILY BAKERS" />
+            </div>
+
+            <div class="founder__body" v-reveal="{ delay: 100 }">
+              <p class="eyebrow">Основатель</p>
+              <h2 class="founder__title">История, проверенная временем</h2>
+              <p class="founder__text">
+                Мы начали с одной маленькой пекарни и большой любви к своему делу. Сегодня SAMSA FAMILY BAKERS —
+                это сеть пекарен, где традиции, качество и гостеприимство создают вкус, который возвращает гостей
+                снова и снова.
+              </p>
+              <p class="founder__signature">Мухаммад Юсупов</p>
+              <p class="founder__caption">Основатель SAMSA FAMILY BAKERS</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== FAQ + Contact ===================== -->
+      <section id="faq" class="faq-contact section paper">
+        <img class="decor faq-contact__decor" src="decor/wheat.svg" alt="" aria-hidden="true" />
+        <div class="container">
+          <div class="faq-contact__grid">
+            <div v-reveal ref="faqCol">
+              <p class="eyebrow">FAQ</p>
+              <h2 class="faq__title">Часто задаваемые вопросы</h2>
+
+              <div class="accordion" ref="faqAccordion">
+                <div
+                  class="accordion__item"
+                  v-for="(item, i) in visibleFaqItems"
+                  :key="i"
+                  :class="{ 'is-open': activeFaq === i }"
+                >
+                  <button class="accordion__header" @click="toggleFaq(i)">
+                    {{ item.q }}
+                    <span class="accordion__plus"></span>
+                  </button>
+                  <div class="accordion__body-wrap">
+                    <p class="accordion__body">{{ item.a }}</p>
+                  </div>
+                </div>
+              </div>
+
+              <button class="btn btn--outline faq__more" v-if="!showAllFaq" @click="revealAllFaq">
+                Смотреть все вопросы
+              </button>
+            </div>
+
+            <div id="contact" class="contact-card" v-reveal="{ delay: 120 }" :style="{ marginTop: contactOffset }">
+              <p class="eyebrow eyebrow--invert">Стать партнёром</p>
+              <h2 class="contact-card__title">Оставьте заявку и мы свяжемся с вами</h2>
+
+              <form v-if="!formSubmitted" @submit.prevent="submitForm">
+                <div class="form-row">
+                  <input class="input" type="text" placeholder="Ваше имя" v-model="form.name" required />
+                  <input class="input" type="tel" placeholder="Телефон" v-model="form.phone" required />
+                </div>
+                <div class="form-row">
+                  <input class="input" type="email" placeholder="E-mail" v-model="form.email" required />
+                  <div class="select--invert">
+                    <select class="form-select" v-model="form.city" required>
+                      <option value="" disabled selected>Город</option>
+                      <option v-for="c in cities" :key="c" :value="c">{{ c }}</option>
+                    </select>
+                    <icon name="chevron"></icon>
+                  </div>
+                </div>
+
+                <div class="checkbox-row">
+                  <span
+                    class="checkbox"
+                    :class="{ 'is-checked': form.agree }"
+                    role="checkbox"
+                    :aria-checked="form.agree"
+                    tabindex="0"
+                    @click="toggleAgree"
+                    @keyup.enter="toggleAgree"
+                    @keyup.space.prevent="toggleAgree"
+                  >
+                    <icon name="check"></icon>
+                  </span>
+                  <span>Я соглашаюсь на <a href="#">обработку персональных данных</a></span>
+                </div>
+
+                <button class="btn btn--primary btn--block" type="submit">Отправить заявку</button>
+              </form>
+
+              <div class="form-success" v-else>
+                <icon name="check"></icon>
+                <h3 style="color: var(--color-cream)">Заявка отправлена!</h3>
+                <p>Мы свяжемся с вами в ближайшее время.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== Footer ===================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__top">
+          <div class="site-footer__logo">
+            <img src="brand/logo-white.svg" alt="Samsa Family Bakers" />
+            <p>Франшиза пекарен с проверенной моделью и любимым продуктом.</p>
+            <div class="footer-social">
+              <a v-for="s in socials" :key="s.icon" :href="s.href" :aria-label="s.icon">
+                <icon :name="s.icon"></icon>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-col__title">Компания</p>
+            <a href="#about">О нас</a>
+            <a href="#advantages">Преимущества</a>
+            <a href="#calculator">Калькулятор</a>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-col__title">Информация</p>
+            <a href="#partnership">Партнёрство</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Контакты</a>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-col__title">Контакты</p>
+            <p>+31 6 12345678</p>
+            <p>info@samsa-bakers.com</p>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© 2024 SAMSA FAMILY BAKERS</span>
+          <span>Все права защищены</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
